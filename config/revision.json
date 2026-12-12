@@ -1,0 +1,103 @@
+{
+  "data_file": "data/raw/records.xlsx",
+  "sha256": "57a10b8136f6ba980807c29cfb4bea6a2be1f65130dd8ded6185bd75ef615c5d",
+  "units": [
+    "degree",
+    "mm"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "models": [
+    "timesnet",
+    "tcn",
+    "timesnet_tcn_fixed",
+    "timesnet_tcn_gate"
+  ],
+  "variants": {
+    "G0": "timesnet_tcn_fixed",
+    "G1": "static",
+    "G2": "candidate",
+    "G3": "stats",
+    "G4": "scalar",
+    "G5": "step",
+    "G6": "component",
+    "G7": "timesnet_tcn_gate"
+  },
+  "controls": [
+    "detached",
+    "auxiliary",
+    "stacking"
+  ],
+  "neural_baselines": {
+    "dlinear": {
+      "moving_average": 25,
+      "learning_rates": [
+        0.001,
+        0.0003
+      ]
+    },
+    "gru": {
+      "hidden": 32,
+      "learning_rates": [
+        0.001,
+        0.0003
+      ]
+    },
+    "moderntcn": {
+      "width": 16,
+      "patch": 8,
+      "stride": 4,
+      "large": 15,
+      "small": 3,
+      "blocks": 2,
+      "expansion": 2,
+      "learning_rates": [
+        0.001,
+        0.0003
+      ]
+    }
+  },
+  "classical": {
+    "period_repeat": {},
+    "harmonic": {},
+    "direct_ar": {
+      "order": 12,
+      "ridge": 0.001
+    }
+  },
+  "frequency_search_hz": [
+    0.5,
+    6
+  ],
+  "budget_fixed_epochs": 30,
+  "auxiliary_weight": 0.25,
+  "stack_base_epochs": 30,
+  "stack_calibration_points": 160,
+  "events": {
+    "prominence_history_sd": 0.35,
+    "min_distance_samples": 12,
+    "match_tolerance_samples": 10
+  },
+  "latency": {
+    "warmup": 5,
+    "repeats": 20
+  },
+  "tuning_seeds": [
+    42
+  ],
+  "cpu_threads": 2,
+  "extra_learning_rates": {
+    "dlinear": 0.001,
+    "moderntcn": 0.0003
+  }
+}

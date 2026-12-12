@@ -1,0 +1,213 @@
+{
+  "protocol_name": "c4_target_ph_ph_direct80_v2",
+  "sheet_name": "c1",
+  "samples_per_condition": 1600,
+  "conditions": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "columns": {
+    "time": "t",
+    "pitch": "pitch",
+    "heave": "z"
+  },
+  "sampling_interval_seconds": 0.0125,
+  "context_length": 160,
+  "prediction_length": 80,
+  "development_folds": [
+    {
+      "name": "fold1",
+      "train": [
+        0,
+        720
+      ],
+      "validation_targets": [
+        720,
+        880
+      ]
+    },
+    {
+      "name": "fold2",
+      "train": [
+        0,
+        960
+      ],
+      "validation_targets": [
+        960,
+        1120
+      ]
+    },
+    {
+      "name": "fold3",
+      "train": [
+        0,
+        1200
+      ],
+      "validation_targets": [
+        1200,
+        1360
+      ]
+    }
+  ],
+  "final_protocol": {
+    "train": [
+      0,
+      1200
+    ],
+    "validation_targets": [
+      1200,
+      1360
+    ],
+    "test_targets": [
+      1360,
+      1600
+    ]
+  },
+  "target_budget_protocol": {
+    "model": "timesnet_tcn_gate",
+    "source_conditions": [
+      1,
+      2,
+      3
+    ],
+    "target_condition": 4,
+    "source_train": [
+      0,
+      1200
+    ],
+    "source_validation_targets": [
+      1200,
+      1360
+    ],
+    "test_targets": [
+      1360,
+      1600
+    ],
+    "budgets": [
+      0,
+      320,
+      640,
+      960,
+      1200
+    ],
+    "condition_balanced_sampling": true,
+    "reuse_cross_for_zero": true
+  },
+  "lead_ranges": [
+    {
+      "name": "1:80",
+      "start": 1,
+      "end": 80
+    },
+    {
+      "name": "1:10",
+      "start": 1,
+      "end": 10
+    },
+    {
+      "name": "11:40",
+      "start": 11,
+      "end": 40
+    },
+    {
+      "name": "41:80",
+      "start": 41,
+      "end": 80
+    },
+    {
+      "name": "80",
+      "start": 80,
+      "end": 80
+    }
+  ],
+  "training": {
+    "device": "auto",
+    "epochs": 200,
+    "patience": 20,
+    "min_delta": 1e-06,
+    "train_batch_size": 32,
+    "eval_batch_size": 1,
+    "steps_per_epoch": 30,
+    "gradient_clip": 1.0
+  },
+  "selection": {
+    "e1_models": [
+      "tcn",
+      "timesnet",
+      "timesnet_tcn_fixed",
+      "timesnet_tcn_gate"
+    ],
+    "single_models": [
+      "tcn",
+      "timesnet"
+    ],
+    "hybrid_models": [
+      "timesnet_tcn_fixed",
+      "timesnet_tcn_gate"
+    ],
+    "final_comparison_models": [
+      "timesnet",
+      "tcn",
+      "timesnet_tcn_fixed",
+      "timesnet_tcn_gate"
+    ],
+    "max_target_degradation_pct": 3.0
+  },
+  "models": {
+    "tcn": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "channels": 32,
+      "levels": 4,
+      "kernel_size": 5,
+      "dropout": 0.1
+    },
+    "timesnet": {
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0001,
+      "d_model": 16,
+      "d_ff": 32,
+      "layers": 2,
+      "top_k": 5,
+      "num_kernels": 3,
+      "dropout": 0.1
+    },
+    "timesnet_tcn_fixed": {
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "timesnet_learning_rate": 0.0001,
+      "tcn_learning_rate": 0.001,
+      "d_model": 16,
+      "d_ff": 32,
+      "layers": 2,
+      "top_k": 5,
+      "num_kernels": 3,
+      "timesnet_dropout": 0.1,
+      "tcn_channels": 32,
+      "tcn_levels": 4,
+      "tcn_kernel_size": 5,
+      "tcn_dropout": 0.1
+    },
+    "timesnet_tcn_gate": {
+      "learning_rate": 0.0005,
+      "weight_decay": 0.0001,
+      "timesnet_learning_rate": 0.0001,
+      "tcn_learning_rate": 0.001,
+      "gate_learning_rate": 0.0005,
+      "d_model": 16,
+      "d_ff": 32,
+      "layers": 2,
+      "top_k": 5,
+      "num_kernels": 3,
+      "timesnet_dropout": 0.1,
+      "tcn_channels": 32,
+      "tcn_levels": 4,
+      "tcn_kernel_size": 5,
+      "tcn_dropout": 0.1,
+      "gate_hidden": 32,
+      "gate_dropout": 0.1
+    }
+  }
+}
